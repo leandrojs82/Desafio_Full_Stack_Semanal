@@ -1,0 +1,127 @@
+/* Inclui bordas e espaçamentos no tamanho dos elementos. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #e8edf0;
+}
+
+/* Centraliza o jogo e limita a largura em telas grandes. */
+body {
+    width: min(520px, calc(100% - 32px));
+    margin: 48px auto;
+    padding: 32px;
+    background: #ffffff;
+    color: #20313d;
+    border: 1px solid #cbd5dc;
+    border-top: 6px solid #155e86;
+    border-radius: 12px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    line-height: 1.2;
+}
+
+p {
+    margin: 16px 0;
+}
+
+label {
+    display: block;
+    margin: 24px 0 8px;
+    font-weight: 600;
+}
+
+/* O campo ocupa a largura disponível. */
+input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 2px solid #8295a3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #20313d;
+    font: inherit;
+    font-size: 1.25rem;
+}
+
+button {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#enviar-palpite {
+    margin-top: 12px;
+    background: #155e86;
+    color: #ffffff;
+}
+
+#enviar-palpite:hover:not(:disabled) {
+    background: #104765;
+}
+
+#reiniciar {
+    margin-top: 16px;
+    border-color: #155e86;
+    background: #ffffff;
+    color: #155e86;
+}
+
+#reiniciar:hover {
+    background: #edf5fa;
+}
+
+/* Mantém visível o foco ao navegar com a tecla Tab. */
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #9a4600;
+    outline-offset: 3px;
+}
+
+/* A dica continua no mesmo lugar quando seu texto muda. */
+#dica {
+    min-height: 72px;
+    padding: 12px;
+    border-left: 4px solid #155e86;
+    background: #edf5fa;
+    font-weight: 600;
+}
+
+#tentativas,
+#recorde {
+    font-variant-numeric: tabular-nums;
+}
+
+#recorde {
+    padding-top: 12px;
+    border-top: 1px solid #cbd5dc;
+    color: #425b6b;
+}
+
+/* Indica os controles bloqueados ao terminar a partida. */
+input:disabled,
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Reduz o espaço nas laterais em celulares. */
+@media (max-width: 480px) {
+    body {
+        margin: 24px auto;
+        padding: 24px 20px;
+    }
+}

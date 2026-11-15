@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Jogo da Adivinhação</title>
+</head>
+<body>
+    <h1>Jogo de Adivinhação</h1>
+
+    <p>Descubra o número de 1 a 100. Você tem 10 tentativas.</p>
+
+    <label for="palpite">Seu palpite:</label>
+    <input type="number" id="palpite" min="1" max="100" step="1">
+
+    <button id="enviar-palpite" type="button">Enviar palpite</button>
+
+    <p id="dica">Digite um número para começar.</p>
+    <p id="tentativas">Tentativas restantes: 10</p>
+    <p id="recorde">Recorde: nenhuma vitória ainda.</p>
+
+    <button id="reiniciar" type="button">Jogar novamente</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

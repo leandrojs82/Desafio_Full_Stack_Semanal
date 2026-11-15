@@ -2,24 +2,25 @@
 
 Repositório de estudos com projetos práticos desenvolvidos semanalmente para aprender programação, registrar minha evolução e construir um portfólio.
 
-Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java e uma análise de empréstimos com SQL.
+Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL e um jogo de adivinhação em JavaScript.
 
 ## O que significa o desafio?
 
 **Full Stack** é o desenvolvimento que envolve a interface utilizada pelas pessoas (**front-end**), o processamento no servidor (**back-end**) e a integração com dados e serviços.
 
-Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. Os projetos têm escopos independentes e praticam competências complementares.
+Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. Os projetos têm escopos independentes e praticam competências complementares.
 
-**Semanal** representa a proposta de aprender por meio de pequenas entregas, com um projeto por semana e documentação dos aprendizados.
+**Semanal** representa a proposta de aprender por meio de pequenas entregas, com um desafio por semana e documentação dos aprendizados. O desenvolvimento pode continuar nas semanas seguintes, conforme a disponibilidade, sem exigir conclusão no domingo.
 
 ## Projetos desenvolvidos
 
 | Semana | Projeto | Tecnologias | Entrega |
 | --- | --- | --- | --- |
-| 01 | [Gerador de QR Code](01-gerador-qrcode/README.md) | HTML, CSS, JavaScript e QRCode.js | Página para gerar códigos a partir de texto ou URL e baixar a imagem em PNG |
+| 01 | [Gerador de QR Code](#semana-01--gerador-de-qr-code) | HTML, CSS, JavaScript e QRCode.js | Página para gerar códigos a partir de texto ou URL e baixar a imagem em PNG |
 | 02 | [Analisador de Despesas](02-analise-despesas/README.md) | Python, pandas e matplotlib | Leitura e limpeza de CSV, cálculo de indicadores e gráfico por categoria |
 | 03 | [Caixa de Ideias](03-caixa-de-ideias/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API REST para cadastrar, listar e consultar ideias, com validação e persistência |
 | 04 | [Empréstimos de uma Biblioteca](#semana-04--empréstimos-de-uma-biblioteca) | SQL e PostgreSQL | Contagens de empréstimos totais e em aberto por categoria |
+| 05 | [Jogo de Adivinhação](05-jogo-adivinhacao/README.md) | HTML, CSS, JavaScript e localStorage | Jogo com 10 tentativas, dicas, reinício e recorde persistente |
 
 ## Semana 01 — Gerador de QR Code
 
@@ -184,9 +185,9 @@ Conecte-se a um banco PostgreSQL local para o exercício. Com a tabela ainda por
 
 | Ordem | Script | O que faz |
 | ---: | --- | --- |
-| 1 | [estrutura.sql](04-analise-de-ddos-iniciante/estrutura.sql) | Cria a tabela com chave primária, campos obrigatórios e indicador booleano de devolução |
-| 2 | [dados.sql](04-analise-de-ddos-iniciante/dados.sql) | Insere os 12 registros fictícios |
-| 3 | [consultas.sql](04-analise-de-ddos-iniciante/consultas.sql) | Lista os empréstimos por data e ID e calcula as contagens gerais e por categoria |
+| 1 | [estrutura.sql](04-analise-de-dados-iniciante/estrutura.sql) | Cria a tabela com chave primária, campos obrigatórios e indicador booleano de devolução |
+| 2 | [dados.sql](04-analise-de-dados-iniciante/dados.sql) | Insere os 12 registros fictícios |
+| 3 | [consultas.sql](04-analise-de-dados-iniciante/consultas.sql) | Lista os empréstimos por data e ID e calcula as contagens gerais e por categoria |
 
 Execute a carga uma vez para evitar registros duplicados. As consultas podem ser executadas novamente sobre a mesma carga.
 
@@ -194,13 +195,48 @@ Execute a carga uma vez para evitar registros duplicados. As consultas podem ser
 
 Criação de tabela e inserção de dados no PostgreSQL. Uso de `ORDER BY` para ordenar, `WHERE` para filtrar e `COUNT(*)` com `GROUP BY` para comparar categorias. A soma das categorias foi comparada com as contagens gerais.
 
+## Semana 05 — Jogo de Adivinhação
+
+Um jogo no navegador em que a pessoa tenta descobrir um número inteiro sorteado entre 1 e 100. Cada partida permite até 10 palpites válidos.
+
+### Funcionalidades
+
+- Sorteio de um número secreto no início de cada partida.
+- Dicas indicando se o número secreto é maior ou menor que o palpite.
+- Contador de tentativas atualizado a cada palpite válido.
+- Rejeição de entradas vazias, decimais ou fora do intervalo, sem consumir tentativa.
+- Vitória ao acertar, inclusive na décima tentativa.
+- Derrota após o décimo erro, com revelação do número secreto.
+- Bloqueio dos controles ao encerrar a partida.
+- Botão para reiniciar com novo sorteio e restaurar as tentativas.
+- Recorde de menor quantidade de tentativas em uma vitória, salvo no localStorage.
+
+### Como executar
+
+Abra a pasta `05-jogo-adivinhacao` no VS Code e execute o `index.html` com um servidor local, como o Live Server. Acesse o endereço indicado, digite um inteiro entre 1 e 100 e clique em **Enviar palpite**.
+
+O jogo executa no navegador e não exige backend ou banco de dados. O recorde fica salvo no navegador utilizado, associado ao endereço e à porta da aplicação. Limpar os dados do site pode apagar esse recorde.
+
+### Verificações realizadas
+
+Durante a revisão interativa, foram relatados testes manuais de validação, dicas, contagem de tentativas, vitória, derrota, acerto na última tentativa e reinício. Também foram confirmados os testes de atualização do recorde e sua preservação após recarregar a página.
+
+Não há suíte de testes automatizados. Os avisos de entrada inválida aparecem no console; as dicas e os resultados aparecem na página. O CSS foi acrescentado ao projeto e sua apresentação visual ainda precisa de conferência no navegador.
+
+### Aprendizados
+
+Eventos de clique, funções, condicionais, conversão de texto para número, manipulação do DOM com `textContent`, bloqueio de controles com `disabled`, sorteio com `Math.random()` e `Math.floor()` e armazenamento local com `getItem()` e `setItem()`.
+
+A implementação foi orientada por etapas. Entre os pontos trabalhados estão a diferença entre uma variável numérica e um elemento HTML, a validação antes de consumir uma tentativa e a prioridade da verificação de acerto para permitir vitória na última jogada.
+
+Mais detalhes estão no [README do desafio](05-jogo-adivinhacao/README.md).
+
 ## Organização do repositório
 
 ```text
 Desafio_Full_Stack_Semanal/
 ├── README.md
 ├── 01-gerador-qrcode/
-│   ├── README.md
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
@@ -216,10 +252,16 @@ Desafio_Full_Stack_Semanal/
 │   ├── mvnw.cmd
 │   ├── .mvn/
 │   └── src/
-└── 04-analise-de-ddos-iniciante/
-    ├── estrutura.sql
-    ├── dados.sql
-    └── consultas.sql
+├── 04-analise-de-dados-iniciante/
+│   ├── README.md
+│   ├── estrutura.sql
+│   ├── dados.sql
+│   └── consultas.sql
+└── 05-jogo-adivinhacao/
+    ├── README.md
+    ├── index.html
+    ├── style.css
+    └── script.js
 ```
 
 ## Continuidade
