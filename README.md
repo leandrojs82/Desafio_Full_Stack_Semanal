@@ -2,13 +2,13 @@
 
 Repositório de estudos com projetos práticos desenvolvidos semanalmente para aprender programação, registrar minha evolução e construir um portfólio.
 
-Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL e um jogo de adivinhação em JavaScript.
+Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL, um jogo de adivinhação em JavaScript e uma API de checklist de manutenção do computador.
 
 ## O que significa o desafio?
 
 **Full Stack** é o desenvolvimento que envolve a interface utilizada pelas pessoas (**front-end**), o processamento no servidor (**back-end**) e a integração com dados e serviços.
 
-Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. Os projetos têm escopos independentes e praticam competências complementares.
+Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. A sexta aprofunda a organização de uma API Java em camadas, com DTOs, validação e atualização de registros no PostgreSQL. Os projetos têm escopos independentes e praticam competências complementares.
 
 **Semanal** representa a proposta de aprender por meio de pequenas entregas, com um desafio por semana e documentação dos aprendizados. O desenvolvimento pode continuar nas semanas seguintes, conforme a disponibilidade, sem exigir conclusão no domingo.
 
@@ -21,6 +21,7 @@ Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada 
 | 03 | [Caixa de Ideias](03-caixa-de-ideias/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API REST para cadastrar, listar e consultar ideias, com validação e persistência |
 | 04 | [Empréstimos de uma Biblioteca](#semana-04--empréstimos-de-uma-biblioteca) | SQL e PostgreSQL | Contagens de empréstimos totais e em aberto por categoria |
 | 05 | [Jogo de Adivinhação](05-jogo-adivinhacao/README.md) | HTML, CSS, JavaScript e localStorage | Jogo com 10 tentativas, dicas, reinício e recorde persistente |
+| 06 | [Checklist de Manutenção](06-checklist-manutencao/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API para cadastrar, listar e concluir tarefas, com validação e persistência |
 
 ## Semana 01 — Gerador de QR Code
 
@@ -231,6 +232,75 @@ A implementação foi orientada por etapas. Entre os pontos trabalhados estão a
 
 Mais detalhes estão no [README do desafio](05-jogo-adivinhacao/README.md).
 
+## Semana 06 — Checklist de Manutenção do Computador
+
+Uma API local para cadastrar tarefas de manutenção do computador, consultar a lista e marcar tarefas como concluídas. Cada tarefa possui um ID gerado pelo banco, uma descrição e um indicador de conclusão, inicialmente `false`.
+
+### Funcionalidades
+
+- Cadastro com descrição obrigatória de 1 a 100 caracteres, após remover espaços das extremidades.
+- Rejeição de descrição ausente, nula, vazia, composta apenas por espaços ou acima do limite.
+- Listagem em ordem crescente de ID.
+- Conclusão de tarefas, mantendo o estado concluído quando a operação é repetida.
+- Resposta `404` para tentativa de concluir uma tarefa inexistente.
+- Persistência dos registros e do estado de conclusão após reiniciar a aplicação.
+
+### Endpoints
+
+| Método | Caminho | Resultado |
+| --- | --- | --- |
+| POST | `/tarefas` | `201` com a tarefa cadastrada; `400` para descrição inválida |
+| GET | `/tarefas` | `200` com a lista ordenada por ID |
+| PATCH | `/tarefas/{id}/concluir` | `200` com a tarefa concluída; `404` quando não encontrada |
+
+O cadastro recebe apenas a descrição:
+
+```json
+{
+  "descricao": "Limpar teclado"
+}
+```
+
+A rota de conclusão recebe o ID na URL e não exige corpo na requisição.
+
+### Como executar no Windows
+
+Com JDK 21 e PostgreSQL instalados, crie o banco `checklist_manutencao` pelo pgAdmin. Configure a conexão em `application.properties`, usando `${DB_PASSWORD}` para a senha. As instruções completas estão no [README do desafio](06-checklist-manutencao/README.md).
+
+No PowerShell, a partir da raiz do repositório:
+
+```powershell
+cd 06-checklist-manutencao
+
+# Ajuste o caminho conforme sua instalação do JDK 21.
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.12'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+
+# Compatível com PowerShell 5.1; não exibe a senha digitada.
+$senhaBanco = Read-Host 'Senha do PostgreSQL' -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new('', $senhaBanco).Password
+Remove-Variable senhaBanco
+
+.\mvnw.cmd -v
+.\mvnw.cmd spring-boot:run
+```
+
+Confira se o Maven usa Java 21. As variáveis são definidas apenas para a sessão atual e precisam ser configuradas novamente em um terminal novo. Após a mensagem `Started Application`, a API fica disponível em `http://localhost:8080/tarefas`. Mantenha esse terminal aberto e use outro para enviar requisições pelo PowerShell. Para encerrar a aplicação, pressione `Ctrl + C`.
+
+### Verificações realizadas
+
+Foram enviados resultados de testes manuais pelo PowerShell: cadastro válido com `201`; rejeição de descrição ausente, nula, somente espaços ou com 101 caracteres com `400`; aceitação de 100 caracteres, inclusive com espaços externos removidos; listagem com `200` e IDs ordenados; conclusão e repetição da conclusão com `200`; e ID inexistente com `404`.
+
+Após reiniciar a aplicação, a consulta confirmou que a tarefa cadastrada continuava concluída. As entradas rejeitadas não apareceram na listagem. O retorno de lista vazia foi conferido pela leitura do código, sem execução desse cenário em banco vazio. Não foi demonstrada uma suíte automatizada dos endpoints.
+
+### Aprendizados
+
+Organização em `controller`, `service`, `repository`, `model` e `dto`; injeção por construtor; uso de records como DTOs; normalização da descrição no construtor compacto; validação com `@Valid`, `@NotBlank` e `@Size`; e atualização de registros persistidos com JPA.
+
+A implementação foi orientada por etapas. A maior dificuldade relatada foi identificar entidades e atributos em um novo problema. Em um exercício de modelagem de convidados de churrasco, foi identificada a entidade `Pessoa`, com atributos `nome`, `telefone` e `comparecimento`. As responsabilidades das camadas e a função dos DTOs continuam sendo reforçadas.
+
+Também foi diagnosticado o erro `release version 21 not supported`: o Maven usava Java 11 por causa de `JAVA_HOME`, embora `javac` apontasse para Java 21. A seleção do JDK 21 por sessão permitiu iniciar a aplicação preservando a configuração de outros projetos.
+
 ## Organização do repositório
 
 ```text
@@ -257,11 +327,18 @@ Desafio_Full_Stack_Semanal/
 │   ├── estrutura.sql
 │   ├── dados.sql
 │   └── consultas.sql
-└── 05-jogo-adivinhacao/
+├── 05-jogo-adivinhacao/
+│   ├── README.md
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+└── 06-checklist-manutencao/
     ├── README.md
-    ├── index.html
-    ├── style.css
-    └── script.js
+    ├── pom.xml
+    ├── mvnw
+    ├── mvnw.cmd
+    ├── .mvn/
+    └── src/
 ```
 
 ## Continuidade
