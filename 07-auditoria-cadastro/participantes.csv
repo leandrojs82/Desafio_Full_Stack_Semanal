@@ -1,0 +1,11 @@
+id,nome,email,cidade
+1,Ana, ANA@example.com ,Contagem
+2, Bruno ,bruno@example.com,Belo Horizonte
+3,Carla,carla@example.com,contagem
+3,Carla,carla@example.com,contagem
+4,,davi@example.com,Betim
+5,Eva,,Contagem
+6,Fabio,fabio.example.com,Betim
+7,Gabi,gabi@example.com,
+8,Hugo,hugo@example.com, BELO HORIZONTE
+9,Iara,iara@example.com,Betim

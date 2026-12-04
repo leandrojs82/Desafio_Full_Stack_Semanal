@@ -2,13 +2,13 @@
 
 Repositório de estudos com projetos práticos desenvolvidos semanalmente para aprender programação, registrar minha evolução e construir um portfólio.
 
-Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL, um jogo de adivinhação em JavaScript e uma API de checklist de manutenção do computador.
+Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL, um jogo de adivinhação em JavaScript uma API de checklist de manutenção do computador e uma auditoria de cadastro em Python.
 
 ## O que significa o desafio?
 
 **Full Stack** é o desenvolvimento que envolve a interface utilizada pelas pessoas (**front-end**), o processamento no servidor (**back-end**) e a integração com dados e serviços.
 
-Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. A sexta aprofunda a organização de uma API Java em camadas, com DTOs, validação e atualização de registros no PostgreSQL. Os projetos têm escopos independentes e praticam competências complementares.
+Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. A sexta aprofunda a organização de uma API Java em camadas, com DTOs, validação e atualização de registros no PostgreSQL. A sétima trabalha qualidade de dados com limpeza de textos, deduplicação, validação e exportação de CSVs. Os projetos têm escopos independentes e praticam competências complementares.
 
 **Semanal** representa a proposta de aprender por meio de pequenas entregas, com um desafio por semana e documentação dos aprendizados. O desenvolvimento pode continuar nas semanas seguintes, conforme a disponibilidade, sem exigir conclusão no domingo.
 
@@ -22,6 +22,7 @@ Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada 
 | 04 | [Empréstimos de uma Biblioteca](#semana-04--empréstimos-de-uma-biblioteca) | SQL e PostgreSQL | Contagens de empréstimos totais e em aberto por categoria |
 | 05 | [Jogo de Adivinhação](05-jogo-adivinhacao/README.md) | HTML, CSS, JavaScript e localStorage | Jogo com 10 tentativas, dicas, reinício e recorde persistente |
 | 06 | [Checklist de Manutenção](06-checklist-manutencao/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API para cadastrar, listar e concluir tarefas, com validação e persistência |
+| 07 | [Auditoria de Cadastro](07-auditoria-cadastro/README.md) | Python e pandas | Limpeza e validação de cadastros, métricas de qualidade e exportação de válidos e registros para revisão |
 
 ## Semana 01 — Gerador de QR Code
 
@@ -301,6 +302,65 @@ A implementação foi orientada por etapas. A maior dificuldade relatada foi ide
 
 Também foi diagnosticado o erro `release version 21 not supported`: o Maven usava Java 11 por causa de `JAVA_HOME`, embora `javac` apontasse para Java 21. A seleção do JDK 21 por sessão permitiu iniciar a aplicação preservando a configuração de outros projetos.
 
+## Semana 07 — Auditoria de Cadastro de Participantes
+
+Um programa local que verifica a qualidade de um cadastro fictício de participantes de uma oficina. O arquivo original é preservado, e os registros são separados em duas listas: válidos e para revisão.
+
+### Tratamentos e regras
+
+- Remoção de espaços externos e conversão de textos vazios em valores ausentes.
+- Padronização de e-mails em minúsculas e cidades em maiúsculas.
+- Remoção de IDs duplicados, mantendo a primeira ocorrência.
+- Preenchimento de cidades ausentes com `NÃO INFORMADA`, sem invalidar o cadastro.
+- Exigência de nome e e-mail preenchidos.
+- Verificação simplificada de e-mail: um único `@`, com texto sem espaços dos dois lados.
+- Exportação de `validos.csv` e `revisar.csv`, sem coluna de índice.
+
+### Resultados com a base fictícia
+
+| Indicador | Resultado |
+| --- | ---: |
+| Linhas originais | 10 |
+| Duplicatas removidas | 1 |
+| Registros únicos | 9 |
+| Cadastros válidos | 6 |
+| Cadastros para revisão | 3 |
+| Percentual de válidos sobre os registros únicos | 66,67% |
+
+Os registros para revisão têm nome ausente (ID 4), e-mail ausente (ID 5) ou e-mail sem `@` (ID 6). Um campo preenchido não garante que seu conteúdo atenda às regras. A validação de formato não comprova a existência da caixa de e-mail, e os resultados descrevem somente esta pequena base fictícia.
+
+### Como executar no Windows
+
+Com Python instalado, abra o PowerShell na raiz do repositório:
+
+```powershell
+cd 07-auditoria-cadastro
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pandas
+.\.venv\Scripts\python.exe auditar_revisado.py
+```
+
+Na execução cotidiana, basta usar o último comando dentro da pasta do desafio. O script procura `participantes.csv` nessa pasta e substitui os arquivos `validos.csv` e `revisar.csv` a cada execução.
+
+### Versões do script
+
+- `auditar.py`: versão construída durante o estudo, com mensagens de diagnóstico e etapas repetidas.
+- `auditar_revisado.py`: versão organizada recomendada para execução, sem as repetições e com proteção contra divisão por zero no cálculo do percentual.
+
+As duas versões são mantidas para registrar a evolução do exercício. Ambas usam o mesmo arquivo de entrada e os mesmos nomes de saída.
+
+### Verificações realizadas
+
+A saída enviada da versão revisada confirmou as métricas da tabela. Nas execuções relatadas, 6 válidos + 3 para revisão totalizaram os 9 registros únicos; as métricas se mantiveram após nova execução; e o arquivo original permaneceu com 10 linhas. Os CSVs foram conferidos manualmente, com 6 e 3 participantes, respectivamente. Não foi criada uma suíte de testes automatizados.
+
+### Aprendizados
+
+Leitura e escrita de CSV com pandas, cópias de DataFrames, tratamento de valores ausentes, métodos de texto, deduplicação por identificador, filtros booleanos com `&` e `~`, validação simplificada com expressão regular e cálculo de percentuais com uma base de comparação definida.
+
+A implementação foi orientada por etapas. A investigação do e-mail da Ana reforçou a importância de salvar e executar a versão correta do arquivo. Também foi trabalhada a diferença entre dado ausente e dado preenchido com formato inválido.
+
+Mais detalhes estão no [README do desafio](07-auditoria-cadastro/README.md).
+
 ## Organização do repositório
 
 ```text
@@ -332,15 +392,23 @@ Desafio_Full_Stack_Semanal/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-└── 06-checklist-manutencao/
+├── 06-checklist-manutencao/
+│   ├── README.md
+│   ├── pom.xml
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   ├── .mvn/
+│   └── src/
+└── 07-auditoria-cadastro/
     ├── README.md
-    ├── pom.xml
-    ├── mvnw
-    ├── mvnw.cmd
-    ├── .mvn/
-    └── src/
+    ├── auditar.py
+    ├── auditar_revisado.py
+    ├── participantes.csv
+    ├── validos.csv
+    └── revisar.csv
 ```
 
 ## Continuidade
 
 As próximas semanas podem ser adicionadas em novas pastas numeradas. A proposta é manter os projetos anteriores disponíveis e atualizar a tabela de entregas com os novos aprendizados.
+
