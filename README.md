@@ -2,13 +2,13 @@
 
 Repositório de estudos com projetos práticos desenvolvidos semanalmente para aprender programação, registrar minha evolução e construir um portfólio.
 
-Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL, um jogo de adivinhação em JavaScript uma API de checklist de manutenção do computador e uma auditoria de cadastro em Python.
+Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL, um jogo de adivinhação em JavaScript, uma API de checklist de manutenção do computador uma auditoria de cadastro em Python e um contador de palavras em JavaScript.
 
 ## O que significa o desafio?
 
 **Full Stack** é o desenvolvimento que envolve a interface utilizada pelas pessoas (**front-end**), o processamento no servidor (**back-end**) e a integração com dados e serviços.
 
-Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. A sexta aprofunda a organização de uma API Java em camadas, com DTOs, validação e atualização de registros no PostgreSQL. A sétima trabalha qualidade de dados com limpeza de textos, deduplicação, validação e exportação de CSVs. Os projetos têm escopos independentes e praticam competências complementares.
+Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. A sexta aprofunda a organização de uma API Java em camadas, com DTOs, validação e atualização de registros no PostgreSQL. A sétima trabalha qualidade de dados com limpeza de textos, deduplicação, validação e exportação de CSVs. A oitava retoma o front-end com análise de texto, contagens, estimativa de leitura e navegação por teclado. Os projetos têm escopos independentes e praticam competências complementares.
 
 **Semanal** representa a proposta de aprender por meio de pequenas entregas, com um desafio por semana e documentação dos aprendizados. O desenvolvimento pode continuar nas semanas seguintes, conforme a disponibilidade, sem exigir conclusão no domingo.
 
@@ -23,6 +23,7 @@ Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada 
 | 05 | [Jogo de Adivinhação](05-jogo-adivinhacao/README.md) | HTML, CSS, JavaScript e localStorage | Jogo com 10 tentativas, dicas, reinício e recorde persistente |
 | 06 | [Checklist de Manutenção](06-checklist-manutencao/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API para cadastrar, listar e concluir tarefas, com validação e persistência |
 | 07 | [Auditoria de Cadastro](07-auditoria-cadastro/README.md) | Python e pandas | Limpeza e validação de cadastros, métricas de qualidade e exportação de válidos e registros para revisão |
+| 08 | [Contador de Palavras](08-contador-palavras/README.md) | HTML, CSS e JavaScript | Contagem de palavras e caracteres, estimativa de leitura e limpeza do campo com restauração do foco |
 
 ## Semana 01 — Gerador de QR Code
 
@@ -361,6 +362,40 @@ A implementação foi orientada por etapas. A investigação do e-mail da Ana re
 
 Mais detalhes estão no [README do desafio](07-auditoria-cadastro/README.md).
 
+## Semana 08 — Contador de Palavras
+
+Uma página local para analisar textos e apresentar a quantidade de palavras, caracteres com e sem espaços e o tempo estimado de leitura.
+
+### Funcionalidades e regras
+
+- Análise acionada pelo botão **Analisar**, com atualização dos resultados na página.
+- Palavras separadas por um ou mais espaços, tabulações ou quebras de linha; entradas vazias ou somente com espaços resultam em zero palavras.
+- Contagem de caracteres do texto original, incluindo espaços, tabulações e quebras de linha.
+- Contagem sem os caracteres em branco reconhecidos por `\s`.
+- Estimativa de leitura a 200 palavras por minuto, arredondada para cima; texto vazio resulta em zero minutos.
+- Botão **Limpar** para apagar o texto, zerar os resultados e devolver o foco ao campo.
+- Tema escuro, largura adaptável e destaque de foco para navegação pelo teclado.
+
+### Como executar
+
+Abra `08-contador-palavras/index.html` no navegador ou use o Live Server do VS Code. Digite ou cole o texto e clique em **Analisar**. Não há dependências para instalar, backend ou API externa.
+
+### Verificações realizadas
+
+Os testes manuais enviados confirmaram `Olá mundo` com 2 palavras, 9 caracteres com espaço, 8 sem espaço e 1 minuto. Foram conferidos espaços repetidos, quebras de linha e entradas vazias. O limite de leitura foi testado com 200 palavras (1 minuto) e 201 palavras (2 minutos).
+
+O retorno do foco após **Limpar** e a navegação com Tab foram confirmados pelo usuário. Uma captura em janela estreita mostrou título, campo e botões ajustados, sem rolagem horizontal visível; os resultados estavam abaixo da área capturada. Não há suíte de testes automatizados.
+
+### Aprendizados e limitações
+
+Seleção de elementos com `querySelector`, leitura com `value`, atualização com `textContent`, eventos com `addEventListener`, tratamento de strings com `trim()`, `replace()` e `split()` e arredondamento com `Math.ceil()`.
+
+A implementação foi orientada por etapas. O erro ao acessar a variável `texto` fora da função do clique permitiu trabalhar o conceito de escopo, que foi explicado corretamente pelo usuário após a correção.
+
+A contagem usa `String.length`, que mede unidades de código UTF-16: alguns emojis e caracteres combinados podem ocupar mais de uma unidade. A separação de palavras é baseada em espaços em branco, e o tempo de leitura é uma estimativa. O texto não é persistido. O ranking das cinco palavras mais frequentes da proposta original ficou fora do escopo adaptado.
+
+Mais detalhes estão no [README do desafio](08-contador-palavras/README.md).
+
 ## Organização do repositório
 
 ```text
@@ -399,13 +434,18 @@ Desafio_Full_Stack_Semanal/
 │   ├── mvnw.cmd
 │   ├── .mvn/
 │   └── src/
-└── 07-auditoria-cadastro/
+├── 07-auditoria-cadastro/
+│   ├── README.md
+│   ├── auditar.py
+│   ├── auditar_revisado.py
+│   ├── participantes.csv
+│   ├── validos.csv
+│   └── revisar.csv
+└── 08-contador-palavras/
     ├── README.md
-    ├── auditar.py
-    ├── auditar_revisado.py
-    ├── participantes.csv
-    ├── validos.csv
-    └── revisar.csv
+    ├── index.html
+    ├── style.css
+    └── script.js
 ```
 
 ## Continuidade
