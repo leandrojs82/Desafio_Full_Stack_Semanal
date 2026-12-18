@@ -1,20 +1,59 @@
 # Desafio Full Stack Semanal
 
-Repositório de estudos com projetos práticos desenvolvidos semanalmente para aprender programação, registrar minha evolução e construir um portfólio.
+Repositório da minha jornada de aprendizado em desenvolvimento web, Java e dados, com pequenos projetos práticos, testes e documentação dos conhecimentos adquiridos.
 
-Cada semana apresenta um problema, uma solução e os conhecimentos praticados. Os projetos incluem um gerador de QR Code, uma análise de despesas em Python, uma API de ideias em Java, uma análise de empréstimos com SQL, um jogo de adivinhação em JavaScript, uma API de checklist de manutenção do computador uma auditoria de cadastro em Python e um contador de palavras em JavaScript.
+Cada desafio parte de um problema e registra a solução construída, as funcionalidades, a execução e os aprendizados. O desenvolvimento é acompanhado por orientação e revisão por etapas.
 
-## O que significa o desafio?
+## Navegação
 
-**Full Stack** é o desenvolvimento que envolve a interface utilizada pelas pessoas (**front-end**), o processamento no servidor (**back-end**) e a integração com dados e serviços.
+- [Trilhas de aprendizado](#trilhas-de-aprendizado)
+- [Como funciona o programa](#como-funciona-o-programa)
+- [Como executar os projetos](#como-executar-os-projetos)
+- [Projetos desenvolvidos](#projetos-desenvolvidos)
+- [Organização do repositório](#organização-do-repositório)
+- [Continuidade](#continuidade)
 
-Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada projeto exercita uma parte desse caminho. A primeira semana trabalha front-end. A segunda introduz análise de dados com Python. A terceira pratica API REST e persistência em PostgreSQL. A quarta usa SQL para analisar os dados diretamente no banco. A quinta retoma o front-end com regras de jogo, eventos e persistência local no navegador. A sexta aprofunda a organização de uma API Java em camadas, com DTOs, validação e atualização de registros no PostgreSQL. A sétima trabalha qualidade de dados com limpeza de textos, deduplicação, validação e exportação de CSVs. A oitava retoma o front-end com análise de texto, contagens, estimativa de leitura e navegação por teclado. Os projetos têm escopos independentes e praticam competências complementares.
+## Trilhas de aprendizado
 
-**Semanal** representa a proposta de aprender por meio de pequenas entregas, com um desafio por semana e documentação dos aprendizados. O desenvolvimento pode continuar nas semanas seguintes, conforme a disponibilidade, sem exigir conclusão no domingo.
+**Full Stack** envolve a interface utilizada pelas pessoas, o processamento no servidor e a integração com dados e serviços. Neste programa, os projetos exercitam partes desse caminho e alternam entre três trilhas:
+
+| Trilha | Foco | Desafios registrados |
+| --- | --- | --- |
+| A — Desenvolvimento Full Stack | Fundamentos de HTML, CSS e JavaScript, interface, eventos e lógica no navegador | 01, 05 e 08 |
+| B — Java, Spring Boot e PostgreSQL | APIs REST, organização em camadas, validação e persistência | 03, 06 e 09 |
+| C — Dados | Progressão de Análise para Ciência e Engenharia de Dados; os projetos atuais praticam análise, SQL, pandas e qualidade de dados | 02, 04, 07 e 10 |
+
+O catálogo abaixo reúne dez desafios, com funcionalidades, instruções de execução, resultados e aprendizados registrados em cada seção.
+
+## Como funciona o programa
+
+- Um novo desafio por semana, com estudo dos conceitos e implementação conforme a disponibilidade.
+- Escopos pequenos para consolidar os fundamentos e respeitar a rotina profissional e os demais estudos.
+- Tentativas próprias, orientação incremental e revisão do código e dos resultados.
+- Registro das funcionalidades, verificações e aprendizados em um README por projeto, quando disponível.
+- Dificuldade ajustada à compreensão e à autonomia demonstradas durante a prática.
+
+**Semanal** indica a frequência das propostas. O desenvolvimento pode continuar nas semanas seguintes, sem obrigação de concluir no domingo. A numeração das semanas identifica a sequência dos desafios.
+
+## Como executar os projetos
+
+Escolha um projeto na tabela e siga seu README ou a seção correspondente neste arquivo. As instruções de execução partem da raiz deste repositório, salvo indicação diferente.
+
+| Tipo de projeto | Preparação |
+| --- | --- |
+| Páginas HTML, CSS e JavaScript | Navegador; servidor local quando indicado |
+| Scripts Python | Python e bibliotecas instaladas em ambiente virtual |
+| Jupyter Notebooks | VS Code com as extensões Python e Jupyter; ambiente virtual com pandas e ipykernel |
+| Exercício SQL | PostgreSQL local e execução dos scripts na ordem documentada |
+| APIs Java | JDK 21, PostgreSQL, banco criado e variáveis de ambiente configuradas |
+
+As APIs usam a porta 8080 por padrão: execute uma delas por vez ou configure portas diferentes. Nos projetos Java, confira também a versão exibida pelo Maven Wrapper, pois ela pode diferir da versão do comando `java`.
+
+Os exemplos de terminal foram preparados para Windows e PowerShell. Cada projeto informa seus requisitos específicos, inclusive acesso à internet quando necessário.
 
 ## Projetos desenvolvidos
 
-| Semana | Projeto | Tecnologias | Entrega |
+| Desafio | Projeto | Tecnologias | Entrega |
 | --- | --- | --- | --- |
 | 01 | [Gerador de QR Code](#semana-01--gerador-de-qr-code) | HTML, CSS, JavaScript e QRCode.js | Página para gerar códigos a partir de texto ou URL e baixar a imagem em PNG |
 | 02 | [Analisador de Despesas](02-analise-despesas/README.md) | Python, pandas e matplotlib | Leitura e limpeza de CSV, cálculo de indicadores e gráfico por categoria |
@@ -24,6 +63,8 @@ Neste repositório, o nome representa o objetivo da trilha de aprendizado. Cada 
 | 06 | [Checklist de Manutenção](06-checklist-manutencao/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API para cadastrar, listar e concluir tarefas, com validação e persistência |
 | 07 | [Auditoria de Cadastro](07-auditoria-cadastro/README.md) | Python e pandas | Limpeza e validação de cadastros, métricas de qualidade e exportação de válidos e registros para revisão |
 | 08 | [Contador de Palavras](08-contador-palavras/README.md) | HTML, CSS e JavaScript | Contagem de palavras e caracteres, estimativa de leitura e limpeza do campo com restauração do foco |
+| 09 | [Registro de Sessões de Estudo](09-registro-estudos/registro-estudos/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API para cadastrar e listar sessões, com validação, persistência e resumo da quantidade e dos minutos estudados |
+| 10 | [Relatório de Vendas](10-relatorio-vendas/README.md) | Python, pandas e Jupyter Notebook | Cruzamento de vendas e catálogo, separação de pendências, receita conhecida e resumo por produto em CSV |
 
 ## Semana 01 — Gerador de QR Code
 
@@ -396,6 +437,143 @@ A contagem usa `String.length`, que mede unidades de código UTF-16: alguns emoj
 
 Mais detalhes estão no [README do desafio](08-contador-palavras/README.md).
 
+## Semana 09 — Registro de Sessões de Estudo
+
+Uma API local para cadastrar sessões de estudo, consultar a lista e obter a quantidade de sessões e o total de minutos estudados. Cada registro possui um ID gerado pelo banco, um assunto e uma quantidade de minutos.
+
+### Funcionalidades e regras
+
+- Cadastro com assunto obrigatório de 1 a 80 caracteres, após remover espaços das pontas com `trim()`.
+- Rejeição de assunto ausente, nulo, vazio, somente com espaços ou acima do limite.
+- Minutos obrigatórios, representados por `Integer`, entre 1 e 480.
+- Listagem em ordem crescente de ID, com retorno de lista vazia quando não há registros.
+- Resumo de todas as sessões, com quantidade e soma dos minutos calculadas no Service.
+- Persistência dos registros no PostgreSQL após reiniciar a aplicação.
+
+### Endpoints
+
+| Método | Caminho | Resultado |
+| --- | --- | --- |
+| POST | `/sessoes` | `201` com o registro cadastrado; `400` para as entradas inválidas testadas |
+| GET | `/sessoes` | `200` com a lista ordenada por ID; `[]` quando vazia |
+| GET | `/sessoes/resumo` | `200` com `quantidadeSessoes` e `totalMinutos` |
+
+Exemplo de corpo para cadastro:
+
+```json
+{
+  "assunto": "Java",
+  "minutos": 30
+}
+```
+
+### Como executar no Windows
+
+Com JDK 21 e PostgreSQL disponíveis, crie o banco `registro_estudos` caso ainda não exista. Configure a conexão em `application.properties`, utilizando `${DB_PASSWORD}` para obter a senha. Os detalhes estão no [README do desafio](09-registro-estudos/registro-estudos/README.md).
+
+O projeto Maven está dentro de uma pasta adicional `registro-estudos`. No PowerShell, a partir da raiz do repositório:
+
+```powershell
+cd 09-registro-estudos/registro-estudos
+
+# Ajuste o caminho conforme sua instalação do JDK 21.
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.12'
+
+# Compatível com PowerShell 5.1; não exibe a senha digitada.
+$senhaBanco = Read-Host 'Senha do PostgreSQL' -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new('', $senhaBanco).Password
+Remove-Variable senhaBanco
+
+.\mvnw.cmd -v
+.\mvnw.cmd spring-boot:run
+```
+
+Confira se o Maven está usando Java 21. O ajuste de `JAVA_HOME` e a senha valem para o terminal atual e precisam ser definidos novamente em um terminal novo. Após a mensagem `Started RegistroEstudosApplication`, a API estará disponível em `http://localhost:8080/sessoes`. Use outro terminal para os testes e `Ctrl + C` para encerrar a aplicação.
+
+### Verificações realizadas
+
+Os resultados enviados dos testes manuais pelo PowerShell confirmaram listagem inicial com `200` e `[]`; cadastro válido com `201` e ID gerado; rejeição de assunto vazio, ausente, nulo, somente com espaços ou com 81 caracteres; e rejeição de minutos ausentes, nulos, negativos, iguais a zero ou acima de 480, com `400`.
+
+Também foram aceitos assunto com 80 caracteres e os limites de 1 e 480 minutos. O teste com 80 caracteres mais espaços externos retornou assunto com tamanho 80, confirmando a normalização antes da validação. As três primeiras entradas rejeitadas não criaram registros na listagem.
+
+| Conferência | Resultado enviado |
+| --- | --- |
+| Sessão Java, 30 minutos | Resumo com 1 sessão e 30 minutos |
+| Inclusão de SQL, 45 minutos | Resumo com 2 sessões e 75 minutos |
+| Reinício da aplicação | Java/30 e SQL/45 preservados e ordenados por ID; resumo mantido em 2/75 |
+| Inclusão dos testes válidos de 1 e 480 minutos | Resumo final com 4 sessões e 556 minutos |
+
+O código foi revisado por leitura, e os testes HTTP foram executados pelo autor e compartilhados durante a orientação. O resumo em banco vazio foi conferido na lógica e explicado pelo autor, mas não testado por HTTP nessa condição. Não foi demonstrada a execução de uma suíte de testes automatizados da aplicação.
+
+### Aprendizados e limitações
+
+Entidades e atributos, getters e setters, records como DTOs, validação com Jakarta Validation e `@Valid`, construtor compacto com proteção contra `null`, injeção por construtor, ordenação com `Sort`, conversão de entidades em respostas e soma acumulada com `for`.
+
+O autor distinguiu o Request, que recebe os dados, do Response, que devolve o resultado, e identificou o Service como responsável pelo cálculo do resumo neste projeto. A maior dificuldade relatada foi montar os métodos; a criação da entidade foi apontada como a parte que conseguiria repetir com menos ajuda. A implementação foi orientada por etapas, mantendo o nível iniciante.
+
+O resumo carrega as sessões em memória para realizar a soma, adequado ao pequeno volume do exercício. O limite do assunto usa o comprimento de strings do Java, que pode diferir da quantidade de símbolos visuais em textos com emojis ou caracteres combinados.
+
+Mais detalhes estão no [README do desafio](09-registro-estudos/registro-estudos/README.md).
+
+## Semana 10 — Relatório de Vendas com Catálogo de Produtos
+
+Uma análise local em Jupyter Notebook que cruza registros de vendas com um catálogo de produtos. O objetivo é identificar vendas sem correspondência e calcular a receita conhecida por produto, preservando os arquivos originais.
+
+### Etapas e regras
+
+- Leitura de `produtos.csv` e `vendas.csv` em DataFrames separados.
+- Cruzamento por `produto_id` com `merge()` e `how="left"`, mantendo as vendas sem correspondência.
+- Validação `many_to_one`: várias vendas podem se referir a um produto, mas seu código deve ser único no catálogo.
+- Separação dos registros em vendas válidas e vendas para revisão, usando máscaras booleanas e cópias independentes.
+- Cálculo da receita de cada venda válida pela multiplicação de quantidade e preço em centavos inteiros.
+- Agrupamento por código e nome do produto, somando unidades e receita.
+- Exportação de `revisar.csv` e `resumo_produtos.csv` em UTF-8, sem coluna de índice.
+
+Neste catálogo, todos os produtos cadastrados têm nome preenchido. A ausência desse campo após o cruzamento é usada para identificar vendas sem correspondência. Os registros pendentes ficam fora do cálculo da receita conhecida, sem preencher seu preço com zero.
+
+### Resultados com os CSVs incluídos
+
+Dos seis registros de venda, cinco possuem produto correspondente e um precisa de revisão. As vendas válidas somam dez unidades e R$ 140,00 de receita conhecida.
+
+| Produto | Unidades vendidas | Receita conhecida |
+| --- | ---: | ---: |
+| Caderno | 3 | R$ 45,00 |
+| Caneta | 6 | R$ 15,00 |
+| Mochila | 1 | R$ 80,00 |
+| **Total** | **10** | **R$ 140,00** |
+
+A Mochila gerou a maior receita, mesmo com apenas uma unidade vendida. A Caneta liderou em quantidade, com seis unidades. A Borracha está no catálogo, mas não possui vendas e não aparece no resumo.
+
+A venda de código `6`, referente ao produto `99`, permanece em `revisar.csv`, com quantidade `1` e nome e preço ausentes. Por isso, R$ 140,00 representa somente a receita conhecida, não o total completo das seis vendas. Os dados são fictícios, os preços são considerados constantes e não há custos, descontos ou devoluções; o resultado não representa lucro.
+
+### Como executar no Windows
+
+O ambiente usado foi Python 3.14.4 com pandas 3.1.2. No PowerShell, a partir da raiz do repositório, prepare um ambiente novo com:
+
+```powershell
+cd 10-relatorio-vendas
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pandas ipykernel
+```
+
+Se o ambiente já estiver preparado, reutilize-o. No VS Code, com as extensões **Python** e **Jupyter** da Microsoft instaladas, abra `analise.ipynb` e selecione o kernel da `.venv` deste desafio. Execute as células de cima para baixo ou use **Reiniciar Kernel e Executar Tudo / Restart Kernel and Run All** para reproduzir a análise desde o início.
+
+Os CSVs precisam estar na pasta de execução do notebook. As tabelas aparecem abaixo das células; uma nova execução atualiza os arquivos de saída. Salve o notebook com `Ctrl + S` para registrar o código e os resultados.
+
+### Verificações realizadas
+
+Foram confirmadas as seis vendas preservadas após o cruzamento, a separação de cinco válidas e uma para revisão e as mensagens `Conferência: True`, `Receita confere: True` e `Unidades conferem: True`.
+
+O resumo exportado foi relido e comparado ao DataFrame, com `Arquivo confere: True`. O autor confirmou o reinício do kernel e a execução completa sem erros. Os CSVs salvos e o código do notebook foram revisados por leitura; o agente não executou o notebook de forma independente. Não foi criada uma suíte separada de testes automatizados.
+
+### Aprendizados
+
+Combinação de tabelas por uma chave comum, preservação de dados sem correspondência, tratamento de valores ausentes, máscaras com `isna()` e `~`, uso de `.copy()`, cálculos por coluna, agrupamento com `groupby()` e `agg()` e conferência de arquivos exportados.
+
+A implementação e a interpretação foram orientadas por etapas. O uso do notebook facilitou a visualização das tabelas; o erro `NameError` de `resumo_produtos` permitiu trabalhar a ordem de execução e a diferença entre código salvo e variáveis presentes na memória do kernel. A análise também reforçou a distinção entre quantidade de vendas, unidades vendidas e receita conhecida.
+
+Mais detalhes estão no [README do desafio](10-relatorio-vendas/README.md).
+
 ## Organização do repositório
 
 ```text
@@ -441,14 +619,28 @@ Desafio_Full_Stack_Semanal/
 │   ├── participantes.csv
 │   ├── validos.csv
 │   └── revisar.csv
-└── 08-contador-palavras/
+├── 08-contador-palavras/
+│   ├── README.md
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── 09-registro-estudos/
+│   └── registro-estudos/
+│       ├── README.md
+│       ├── pom.xml
+│       ├── mvnw
+│       ├── mvnw.cmd
+│       ├── .mvn/
+│       └── src/
+└── 10-relatorio-vendas/
     ├── README.md
-    ├── index.html
-    ├── style.css
-    └── script.js
+    ├── analise.ipynb
+    ├── produtos.csv
+    ├── vendas.csv
+    ├── revisar.csv
+    └── resumo_produtos.csv
 ```
 
 ## Continuidade
 
 As próximas semanas podem ser adicionadas em novas pastas numeradas. A proposta é manter os projetos anteriores disponíveis e atualizar a tabela de entregas com os novos aprendizados.
-
