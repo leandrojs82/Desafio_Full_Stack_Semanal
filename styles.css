@@ -1,0 +1,171 @@
+#leandro-site .adminBox label{max-width:100%}
+body{margin:0;background:#040813}html{scroll-behavior:smooth}#leandro-site{border-radius:0;min-height:100vh;max-width:1440px;margin:auto}#leandro-site .loading{padding:12%;min-height:70vh}#leandro-site .feedback{padding:14px 5.5%;background:#12345f;color:#e9f5ff;font-size:14px;border-bottom:1px solid #99bfff55}#leandro-site button:disabled{opacity:.55;cursor:wait}#leandro-site .admin form{display:block}#leandro-site .adminRow label{min-width:0}#leandro-site .admin textarea{resize:vertical;font:15px/1.5 Arial}#leandro-site .admin details{color:#bdd5ff}#leandro-site .admin summary{cursor:pointer;min-height:44px}#leandro-site .journalForm{display:grid!important;gap:12px}#leandro-site .adminActions{align-items:center}#leandro-site .adminBox>label{margin:25px 0}#leandro-site .detailHead h1{overflow-wrap:anywhere}#leandro-site .project .projectArt{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--stone) 28%,#0b1730),#09152d)}#leandro-site .gallery{min-height:120px}#leandro-site .brand{text-align:left}#leandro-site .heroFoot{flex-wrap:wrap}#leandro-site .detail .steps{min-height:90px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#leandro-site{container-type:inline-size;background:#040813;color:#f4f8ff;border-radius:16px;overflow:hidden;font:15px/1.5 Arial,sans-serif;--mut:#b9c9e2;--ice:#a6ceff;--line:#a7caff29;--gem:#ffb352;color-scheme:dark}
+#leandro-site *{box-sizing:border-box}
+#leandro-site [hidden]{display:none!important}
+#leandro-site h1,#leandro-site h2,#leandro-site h3,#leandro-site p{margin:0;color:inherit}
+#leandro-site h1{font:700 clamp(44px,7.7cqw,88px)/.98 Arial;letter-spacing:-.075em}
+#leandro-site h2{font:700 clamp(35px,5.75cqw,69px)/1.02 Arial;letter-spacing:-.065em}
+#leandro-site h3{font:600 25px/1.1 Arial;letter-spacing:-.045em}
+#leandro-site p{font-size:clamp(16px,1.83cqw,21px);line-height:1.48;letter-spacing:-.018em;color:var(--mut);max-width:48ch}
+#leandro-site button,#leandro-site a,#leandro-site input,#leandro-site select{font:inherit}
+#leandro-site button{color:inherit;background:none;border:0;min-height:44px;padding:0;text-align:left}
+#leandro-site a{color:var(--ice);text-decoration:none;overflow-wrap:anywhere}
+#leandro-site a:hover{text-decoration:underline}
+#leandro-site :focus-visible{outline:3px solid #8de1ff;outline-offset:4px}
+#leandro-site .shell{padding-inline:5.5%}
+#leandro-site header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:82px;border-bottom:1px solid var(--line)}
+#leandro-site .brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;letter-spacing:-.05em}
+#leandro-site .brand svg{width:29px;flex-shrink:0}
+#leandro-site nav{display:flex;gap:20px;align-items:center;font-size:13px}
+#leandro-site .lang{border:1px solid var(--line);border-radius:25px;padding:0 11px;min-height:36px;font-size:12px}
+#leandro-site section{position:relative;padding:7cqw 5.5%;border-top:1px solid var(--line)}
+#leandro-site section.hero{border:0;padding-top:4cqw;padding-bottom:2cqw;background:radial-gradient(ellipse 48% 61% at 78% 48%,#305f9e,#0b1c3c 45%,#040813)}
+#leandro-site .split{display:flex;justify-content:space-between;gap:4%;align-items:center}
+#leandro-site .copy{width:48%}
+#leandro-site .copy p{margin:24px 0 29px}
+#leandro-site .eyebrow{display:block;font:13px monospace;color:var(--ice);margin-bottom:20px}
+#leandro-site .identity{font-size:14px!important;color:#d3e4ff!important}
+#leandro-site .cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:50px;padding:0 23px;border-radius:40px;background:linear-gradient(#fff,#cce2ff);color:#081a36;font-weight:600;letter-spacing:-.025em;box-shadow:0 5px 30px #3d86ff26}
+#leandro-site .cta:hover{transform:translateY(-2px);text-decoration:none}
+#leandro-site .secondary{border:1px solid var(--line);border-radius:30px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;color:var(--ice)}
+#leandro-site .medalHost{width:48%;position:relative}
+#leandro-site .medal{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;border-radius:50%}
+#leandro-site .medal:active{cursor:grabbing}
+#leandro-site canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 15px 15px #0008)}
+#leandro-site .medalControls{display:flex;justify-content:center;align-items:center;gap:16px;font-size:12px;color:var(--mut)}
+#leandro-site .medalControls button{min-width:44px;text-align:center}
+#leandro-site .heroFoot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font-size:13px;color:var(--mut)}
+#leandro-site .heroFoot b{color:var(--gem);font-weight:500}
+#leandro-site .preview{width:47%;background:linear-gradient(135deg,#19345d,#0b1933);border:1px solid #8eb8ff55;border-radius:23px;padding:26px;box-shadow:0 20px 45px #0005}
+#leandro-site .topline,#leandro-site .metrics,#leandro-site .session{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#leandro-site .topline{font-size:13px;color:var(--mut);margin-bottom:18px}
+#leandro-site .topline b{font-size:21px;letter-spacing:-.055em;color:#fff}
+#leandro-site .switches{display:flex;gap:3px;background:#071329;border-radius:11px;padding:3px;margin:20px 0}
+#leandro-site .switches button{flex:1;text-align:center;font-size:13px;padding:0 8px;border-radius:8px}
+#leandro-site [aria-pressed=true].pill,#leandro-site .switches [aria-pressed=true]{background:#2d568e;color:#fff}
+#leandro-site .metrics{padding-bottom:18px;border-bottom:1px solid var(--line)}
+#leandro-site .metrics strong{display:block;font-size:30px;letter-spacing:-.055em}
+#leandro-site small{font-size:12px;color:var(--mut)}
+#leandro-site .session{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+#leandro-site form{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}
+#leandro-site label{font-size:12px;display:flex;flex-direction:column;gap:5px;flex:1}
+#leandro-site label.minute{flex:0 0 78px}
+#leandro-site input,#leandro-site select,#leandro-site textarea{background:#091831;color:#f4f8ff;border:1px solid #83b4fd55;border-radius:9px;min-height:44px;padding:9px;width:100%;font-size:16px}
+#leandro-site form .cta{width:100%;font-size:14px;min-height:44px}
+#leandro-site pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace;color:#a5d3ff;padding:14px;background:#061126;border-radius:10px;margin:12px 0}
+#leandro-site .notice{font-size:12px;line-height:1.5;color:var(--mut);margin-top:16px}
+#leandro-site .message{font-size:13px;color:#ffd79d;margin-top:10px}
+#leandro-site .center{text-align:center}
+#leandro-site .center .eyebrow{margin-inline:auto}
+#leandro-site .center p{margin:20px auto 28px}
+#leandro-site .journey{background:radial-gradient(ellipse at 50% 45%,#102858,#040813 72%)}
+#leandro-site .steps{display:flex;margin-top:39px;gap:16px;position:relative}
+#leandro-site .steps:before{content:"";position:absolute;left:16.66%;right:16.66%;height:1px;background:#83b4ff77;top:26px}
+#leandro-site .steps button{width:33.333%;display:flex;align-items:center;flex-direction:column;gap:15px;text-align:center;color:var(--mut);position:relative;font-size:18px;font-weight:600}
+#leandro-site .steps i{font:15px monospace;display:grid;place-items:center;border-radius:50%;width:53px;height:53px;background:#0a1a35;border:1px solid #699ae0}
+#leandro-site .steps [aria-pressed=true]{color:white}
+#leandro-site .steps [aria-pressed=true] i{color:#08204a;background:linear-gradient(#fff,#89beff);box-shadow:0 0 35px #5a97ff80}
+#leandro-site .journeyText{min-height:100px;display:grid;align-content:center}
+#leandro-site .passSection{background:radial-gradient(ellipse at 76% 48%,#1a427e,#040813 70%)}
+#leandro-site .passArt{width:46%;display:grid;place-items:center;perspective:900px}
+#leandro-site .ticket{width:clamp(238px,30cqw,355px);aspect-ratio:.76;border-radius:20px;background:repeating-radial-gradient(ellipse at 95% 40%,transparent 0 5px,#183c7e15 6px,transparent 7px),linear-gradient(130deg,#eaf6ff,#9dbcec 35%,#f6fcff 61%,#b2d2ff);color:#0b2144;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #fff7,3px 4px #486ea6;transform:rotateY(-12deg) rotateZ(6deg);mask:radial-gradient(circle 10px at 0 81%,transparent 97%,black) intersect,radial-gradient(circle 10px at 100% 81%,transparent 97%,black)}
+#leandro-site .ticketHead,#leandro-site .stub{padding:0 8%;height:16%;display:flex;align-items:center;justify-content:space-between;font:12px monospace}
+#leandro-site .ticketHead b{font:700 18px Arial;letter-spacing:-.045em}
+#leandro-site .ticketFace,#leandro-site .ticketBack{height:65%;display:flex;align-items:center;flex-direction:column;justify-content:center;padding:5%;text-align:center;gap:8px;font-size:15px;font-weight:600}
+#leandro-site .ticketFace canvas{width:70%}
+#leandro-site .ticketBack{gap:20px}
+#leandro-site .stub{height:19%;border-top:2px dashed #274b8066}
+#leandro-site .barcode{width:57%;height:36%;background:repeating-linear-gradient(90deg,#163761 0 2px,transparent 2px 4px,#163761 4px 5px,transparent 5px 7px,#163761 7px 12px,transparent 12px 14px)}
+#leandro-site .tip{font-size:13px;color:var(--ice);margin-top:20px}
+#leandro-site .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:25px 0}
+#leandro-site .filters label{min-width:110px}
+#leandro-site .techs{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+#leandro-site .pill{border:1px solid var(--line);padding:0 12px;border-radius:30px;color:var(--mut);font-size:13px;min-height:37px}
+#leandro-site .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 20px;margin-top:23px}
+#leandro-site .project{display:block;text-align:left;width:100%;border-radius:15px}
+#leandro-site .projectArt{position:relative;width:100%;aspect-ratio:1.16;border-radius:17px;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--stone) 37%,#0b1730),#09152d);overflow:hidden;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--stone) 30%,transparent)}
+#leandro-site .projectArt canvas{width:91%;transition:transform .3s}
+#leandro-site .project:hover canvas{transform:rotate(-6deg) scale(1.04)}
+#leandro-site .project[data-status=dev] canvas{filter:grayscale(1) brightness(.23) blur(1px)}
+#leandro-site .project[data-status=review] canvas{mask-image:linear-gradient(to bottom,black 30%,transparent 96%)}
+#leandro-site .project[data-status=done] canvas{filter:drop-shadow(0 8px 12px #0008)}
+#leandro-site .projectArt span{position:absolute;left:12px;top:10px;color:var(--stone);font:12px monospace}
+#leandro-site .project h3{font-size:20px;margin:13px 0 7px}
+#leandro-site .project small{display:block;font-size:12px;line-height:1.5}
+#leandro-site .project em{font-style:normal;display:block;color:var(--ice);font-size:11px;margin-top:8px}
+#leandro-site .total{font:13px monospace;color:var(--mut)}
+#leandro-site .contact{background:radial-gradient(ellipse at 75% 53%,#173b78,#040813 70%)}
+#leandro-site .contact .copy{width:52%}
+#leandro-site .contact h2{font-size:6cqw}
+#leandro-site .bio{font-size:16px!important}
+#leandro-site .contacts{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px;font-size:14px}
+#leandro-site .envBtn{width:41%;perspective:900px;padding-top:55px}
+#leandro-site .envelope{position:relative;display:block;width:100%;aspect-ratio:1.5;transform:rotate(-7deg);background:#43699f;border-radius:14px;box-shadow:0 20px 40px #0007}
+#leandro-site .paper{position:absolute;inset:6%;background:#f4f8ff;border-radius:8px;color:#10274b;display:flex;flex-direction:column;align-items:center;justify-content:start;padding-top:9%;font-size:clamp(12px,1.5cqw,18px);gap:8px;transition:transform .4s}
+#leandro-site .fold,#leandro-site .flap{position:absolute;inset:0;border-radius:14px}
+#leandro-site .fold{background:linear-gradient(135deg,#dcefff,#8eafe8);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%)}
+#leandro-site .fold:after{content:"";position:absolute;inset:0;clip-path:polygon(0 100%,50% 40%,100% 100%);background:linear-gradient(145deg,#91b9f4,#d6eaff)}
+#leandro-site .flap{background:linear-gradient(130deg,#f2faff,#88b0ee);clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform .4s;z-index:2}
+#leandro-site .envelope canvas{position:absolute;width:35%;top:26%;left:32.5%;z-index:3;transition:transform .4s}
+#leandro-site .envBtn[aria-pressed=true] .flap{transform:rotateX(180deg) scaleY(.7);z-index:0}
+#leandro-site .envBtn[aria-pressed=true] .paper{transform:translateY(-45%)}
+#leandro-site .envBtn[aria-pressed=true] canvas{transform:translateY(35%) scale(.8)}
+#leandro-site .envBtn>.tip{display:block;text-align:center;margin-top:38px}
+#leandro-site footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:25px 5.5%;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+#leandro-site .detail,#leandro-site .admin{padding:25px 5.5% 50px}
+#leandro-site .detailHead{padding:32px 0}
+#leandro-site .detailHead .copy{width:58%}
+#leandro-site .detailHead .medalHost{width:37%}
+#leandro-site .detail h1{font-size:6cqw}
+#leandro-site .detailGrid{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:30px}
+#leandro-site .detail h3{margin-bottom:17px}
+#leandro-site ul{padding-left:20px;color:var(--mut);font-size:16px;line-height:1.8}
+#leandro-site .entry{border-top:1px solid var(--line);padding:19px 0}
+#leandro-site .entry p{font-size:16px;margin:12px 0}
+#leandro-site .admin h1{font-size:5.5cqw;margin:30px 0 15px}
+#leandro-site .adminBox{background:#102447;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:25px}
+#leandro-site .adminRow{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+#leandro-site .admin select{margin:6px 0 16px}
+#leandro-site .adminActions{display:flex;gap:10px;flex-wrap:wrap}
+#leandro-site .trail{display:flex;gap:10px;flex-wrap:wrap;color:var(--gem);font:12px monospace;margin-top:20px}
+@container(max-width:680px){
+#leandro-site header{min-height:72px;flex-wrap:wrap;gap:5px;padding:13px 0}
+#leandro-site .brand{font-size:14px}
+#leandro-site nav{gap:11px;font-size:12px}
+#leandro-site nav .menuLink{display:none}
+#leandro-site .split{flex-direction:column;gap:28px}
+#leandro-site section{padding-block:48px}
+#leandro-site section.hero{padding-top:32px}
+#leandro-site .copy,#leandro-site .contact .copy{width:100%}
+#leandro-site .hero .copy{display:contents}
+#leandro-site .hero h1{order:-3;font-size:clamp(42px,11.5cqw,65px)}
+#leandro-site .hero .identity{order:-4;margin:0}
+#leandro-site .hero .medalHost{order:-2;width:min(100%,310px)}
+#leandro-site .hero .copy>p:not(.identity){margin:0}
+#leandro-site .hero .split{text-align:center}
+#leandro-site .hero .heroFoot{margin-top:25px;font-size:12px}
+#leandro-site .medalHost{width:100%}
+#leandro-site .preview{width:100%;padding:20px}
+#leandro-site .steps{flex-direction:column;gap:25px;width:max-content;max-width:100%;margin-inline:auto}
+#leandro-site .steps:before{left:26px;top:0;bottom:0;width:1px;height:auto}
+#leandro-site .steps button{width:100%;flex-direction:row;font-size:17px}
+#leandro-site .journeyText{min-height:140px}
+#leandro-site .passArt{width:100%;margin:15px 0}
+#leandro-site .gallery{grid-template-columns:repeat(2,1fr);gap:22px 13px}
+#leandro-site .project h3{font-size:17px;letter-spacing:-.035em}
+#leandro-site .filters{gap:8px}
+#leandro-site .filters label{min-width:42%}
+#leandro-site .projectArt span{font-size:10px;left:7px;top:5px}
+#leandro-site .contact h2{font-size:39px}
+#leandro-site .envBtn{width:min(90%,330px);margin:20px 0 0}
+#leandro-site .bio{font-size:16px}
+#leandro-site footer{flex-wrap:wrap}
+#leandro-site .detailHead .copy{width:100%}
+#leandro-site .detailHead .medalHost{width:85%;order:-1}
+#leandro-site .detail h1{font-size:40px}
+#leandro-site .detailGrid{grid-template-columns:1fr}
+#leandro-site .admin h1{font-size:38px}
+#leandro-site .adminRow{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#leandro-site *{transition:none!important}}
