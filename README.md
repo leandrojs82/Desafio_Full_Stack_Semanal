@@ -19,11 +19,11 @@ Cada desafio parte de um problema e registra a solução construída, as funcion
 
 | Trilha | Foco | Desafios registrados |
 | --- | --- | --- |
-| A — Desenvolvimento Full Stack | Fundamentos de HTML, CSS e JavaScript, interface, eventos e lógica no navegador | 01, 05 e 08 |
+| A — Desenvolvimento Full Stack | Fundamentos de HTML, CSS e JavaScript, interface, eventos e lógica no navegador | 01, 05, 08 e 11 |
 | B — Java, Spring Boot e PostgreSQL | APIs REST, organização em camadas, validação e persistência | 03, 06 e 09 |
 | C — Dados | Progressão de Análise para Ciência e Engenharia de Dados; os projetos atuais praticam análise, SQL, pandas e qualidade de dados | 02, 04, 07 e 10 |
 
-O catálogo abaixo reúne dez desafios, com funcionalidades, instruções de execução, resultados e aprendizados registrados em cada seção.
+O catálogo abaixo reúne onze desafios, com funcionalidades, instruções de execução, resultados e aprendizados registrados em cada seção.
 
 ## Como funciona o programa
 
@@ -65,6 +65,7 @@ Os exemplos de terminal foram preparados para Windows e PowerShell. Cada projeto
 | 08 | [Contador de Palavras](08-contador-palavras/README.md) | HTML, CSS e JavaScript | Contagem de palavras e caracteres, estimativa de leitura e limpeza do campo com restauração do foco |
 | 09 | [Registro de Sessões de Estudo](09-registro-estudos/registro-estudos/README.md) | Java 21, Spring Boot, Spring Data JPA, Jakarta Validation e PostgreSQL | API para cadastrar e listar sessões, com validação, persistência e resumo da quantidade e dos minutos estudados |
 | 10 | [Relatório de Vendas](10-relatorio-vendas/README.md) | Python, pandas e Jupyter Notebook | Cruzamento de vendas e catálogo, separação de pendências, receita conhecida e resumo por produto em CSV |
+| 11 | [Conversor de Temperatura](11-conversor-temperatura/README.md) | HTML, CSS e JavaScript | Conversão entre Celsius, Fahrenheit e Kelvin, validação do zero absoluto e atualização automática |
 
 ## Semana 01 — Gerador de QR Code
 
@@ -574,6 +575,37 @@ A implementação e a interpretação foram orientadas por etapas. O uso do note
 
 Mais detalhes estão no [README do desafio](10-relatorio-vendas/README.md).
 
+## Semana 11 — Conversor de Temperatura
+
+Uma página local que converte entre Celsius, Fahrenheit e Kelvin, com seleção de origem e destino e atualização automática.
+
+### Funcionalidades e regras
+
+- Entrada numérica com aceitação de zero, decimais e negativos válidos.
+- Validação do zero absoluto: -273.15 °C, -459.67 °F ou 0 K, conforme a origem.
+- Uso de Celsius como unidade intermediária e preservação do valor original quando as unidades são iguais.
+- Atualização por `input` no campo e `change` nos dois menus.
+- Apresentação final com `toFixed(2)` e símbolo da unidade.
+- Botão Limpar que apaga campo e mensagem, devolve o foco e mantém as unidades.
+
+### Como executar
+
+Abra `11-conversor-temperatura/index.html` no navegador ou use um servidor local do VS Code. Não há dependências para instalar, backend ou chamadas a API externa.
+
+### Verificações realizadas
+
+O autor confirmou os testes manuais de conversão, incluindo 0 °C → 32.00 °F, 100 °C → 212.00 °F, -40 °C → -40.00 °F, 0 °C → 273.15 K, 32 °F → 273.15 K e 273.15 K → 32.00 °F. Também confirmou unidades iguais, os limites do zero absoluto e os valores imediatamente inferiores, a troca de unidades, campo vazio e Limpar.
+
+Os arquivos HTML, CSS e JavaScript foram revisados por leitura nesta entrega de documentação. Não houve execução independente da interface completa no navegador. O HTML ainda mostra `0` antes da primeira interação; o JavaScript contém uma condição duplicada de unidades iguais, redundante. Esses detalhes estão registrados no README individual e não foram alterados nesta entrega.
+
+### Aprendizados
+
+Funções, condicionais, referências ao DOM, `valueAsNumber`, `Number.isFinite()`, eventos, `textContent`, `focus()`, formatação e escopo de variáveis. A ausência inicial do evento `input` foi identificada e corrigida durante o estudo.
+
+A maior dificuldade relatada foi decidir onde declarar as variáveis. Após explicações e código comentado, o autor explicou a necessidade de ler o valor dentro da função a cada atualização e reconheceu que uma variável declarada com `let` ou `const` dentro de um `if` fica limitada àquele bloco. As três reflexões foram elaboradas com orientação; esse conhecimento ainda precisa de prática para ganhar autonomia.
+
+Mais detalhes e as três reflexões estão no [README do desafio](11-conversor-temperatura/README.md).
+
 ## Organização do repositório
 
 ```text
@@ -632,13 +664,18 @@ Desafio_Full_Stack_Semanal/
 │       ├── mvnw.cmd
 │       ├── .mvn/
 │       └── src/
-└── 10-relatorio-vendas/
+├── 10-relatorio-vendas/
+│   ├── README.md
+│   ├── analise.ipynb
+│   ├── produtos.csv
+│   ├── vendas.csv
+│   ├── revisar.csv
+│   └── resumo_produtos.csv
+└── 11-conversor-temperatura/
     ├── README.md
-    ├── analise.ipynb
-    ├── produtos.csv
-    ├── vendas.csv
-    ├── revisar.csv
-    └── resumo_produtos.csv
+    ├── index.html
+    ├── style.css
+    └── script.js
 ```
 
 ## Continuidade

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Conversor de Temperatura</title>
+</head>
+<body>
+    <h1>Conversor de Temperatura</h1>
+    <label for="temperatura">Temperatura:</label>
+
+    <input type="number" id="temperatura" placeholder="Digite a temperatura" step="any">
+
+    <label for="origem">De:</label>
+    <select id="origem">
+        <option value="celsius">Celsius (°C)</option>
+        <option value="fahrenheit">Fahrenheit (°F)</option>
+        <option value="kelvin">Kelvin (K)</option>
+    </select>
+
+    <label for="destino">Para:</label>
+    <select id="destino">
+        <option value="celsius">Celsius (°C)</option>
+        <option value="fahrenheit">Fahrenheit (°F)</option>
+        <option value="kelvin">Kelvin (K)</option>
+    </select>
+
+    <p id="result" aria-live="polite">0</p>
+
+    <button id="limpar" type="button">Limpar</button>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
